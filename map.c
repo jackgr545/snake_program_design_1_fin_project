@@ -15,11 +15,23 @@
 #include "color.h"
 void GetMapSize(int *width, int *height)
 {
-    printf("Enter map width: ");
+    printf("Enter map width(5~25): ");
     scanf("%d", width);
+    while (*width<5||*width>25)
+    {
+        printf("\nwidth unavilible,retype:");
+        scanf("%d", width);
+    }
+    
 
-    printf("Enter map height: ");
+    printf("Enter map height(5~25): ");
     scanf("%d", height);
+    while (*height<5||*height>25)
+    {
+        printf("\nheight unavilible,retype:");
+        scanf("%d", height);
+    }
+    
 }
 void DrawBackground(int width,int height,int cellsize){
     //cellsize 40
