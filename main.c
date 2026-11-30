@@ -13,6 +13,8 @@ int main(){
 
     int x=0;
     int y=0;
+    int cellsize=40;
+    int snakesize=25;
     
     while (!WindowShouldClose()){  
 
@@ -30,12 +32,13 @@ int main(){
         else if (IsKeyDown(KEY_DOWN)||IsKeyDown(KEY_S))
             y += 5;
 
-        
         BeginDrawing();
+            ClearBackground(RAYWHITE);
+            
             BeginMode2D(camera);
-                ClearBackground(RAYWHITE);
-                DrawRectangleCenter(x, y, 40,40, BLUE);//cell
-                DrawRectangleCenter(x, y, 25,25, GREEN);//snake
+                
+                DrawBackground(width, height, cellsize);
+                DrawRectangleCenter(x, y, snakesize,snakesize, GREEN);//snake
 
                 DrawText("test", 10, 10, 20, BLACK);
             EndMode2D();
