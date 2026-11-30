@@ -76,7 +76,7 @@ A short one-line tagline for your game. <e.g., "A neon night-market Snake with t
 
 ## Use of Generative AI  (required)
 
-<Disclose any use of AI tools. Which parts of the code were AI-assisted, and how you checked and understood the output. Remember: you must be able to explain every part of your code — including AI-assisted parts — in your 5-minute walkthrough video.>
+i use ai to learn raylib and to generate some sample code(commit2 main.c)
 
 ## Notes
 
