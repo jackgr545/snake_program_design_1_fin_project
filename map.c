@@ -5,10 +5,6 @@
     2=食物
     3=障礙物
 */
-// int** InitializeDisplayMap(int width,int length){
-//         int** map=malloc(width*malloc(length*sizeof(int)));
-//         return map;
-// }
 #include <raylib.h>
 #include<stdio.h>
 #include "map.h"
