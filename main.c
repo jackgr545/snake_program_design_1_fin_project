@@ -2,6 +2,9 @@
 #include<stdio.h>
 #include "map.h"
 #include"general.h"
+#include "snake.h"
+#include <stdlib.h>
+#include <time.h>
 int main(){
     int width, height;
     Camera2D camera=PutCameraCenter();
@@ -10,14 +13,19 @@ int main(){
     InitWindow(1000, 1000, "snake game");
     
     SetTargetFPS(60);
-
+    srand(time(NULL));//拿現在的時間seed
     int x=0;
     int y=0;
     int cellsize=40;
     int snakesize=25;
-    int **snake = CreateZeroArray(width,height);
+    
+    int **snakemap = CreateZeroArray(width,height);
     int **displaymap = CreateZeroArray(width,height);
-   
+
+    Snake *snake;
+    snake->length=3;
+    GenerateSnake(width,height,**snakemap,snake);
+
     
     while (!WindowShouldClose()){  
 
