@@ -1,5 +1,6 @@
 #include <raylib.h>
 #include "general.h"
+#include<stdlib.h>
 void DrawRectangleCenter(int x,int y,int width,int height,Color color){
     DrawRectangle(x-width/2,y-height/2,width,height,color);
 }   
@@ -15,4 +16,14 @@ Camera2D PutCameraCenter(void){
     camera.zoom = 1.0f;
 
     return camera;
+}
+int** CreateZeroArray(int width,int height){
+    int **array = malloc(width * sizeof(int *));
+    for (int i = 0; i < width; i++) {
+        array[i] = malloc(height * sizeof(int));
+        for(int j=0;j<height;j++){
+            array[i][j]=0;
+        }
+    }
+    return array;
 }

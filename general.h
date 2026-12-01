@@ -3,4 +3,5 @@
 #include <raylib.h>
 void DrawRectangleCenter(int x,int y,int width,int height,Color color);
 Camera2D PutCameraCenter(void);
+int** CreateZeroArray(int width,int height);
 #endif

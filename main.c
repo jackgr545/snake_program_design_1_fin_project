@@ -15,6 +15,9 @@ int main(){
     int y=0;
     int cellsize=40;
     int snakesize=25;
+    int **snake = CreateZeroArray(width,height);
+    int **displaymap = CreateZeroArray(width,height);
+   
     
     while (!WindowShouldClose()){  
 
