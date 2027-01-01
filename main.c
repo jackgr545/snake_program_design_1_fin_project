@@ -49,17 +49,6 @@ int main(){
             moveTimer -= moveInterval;
         }
 
-        if (IsKeyDown(KEY_RIGHT)||IsKeyDown(KEY_D))
-            x += 5;
-
-        else if (IsKeyDown(KEY_LEFT)||IsKeyDown(KEY_A))
-            x -= 5;
-
-        else if (IsKeyDown(KEY_UP)||IsKeyDown(KEY_W))
-            y -= 5;
-
-        else if (IsKeyDown(KEY_DOWN)||IsKeyDown(KEY_S))
-            y += 5;
 
         BeginDrawing();
             ClearBackground(RAYWHITE);
@@ -69,9 +58,7 @@ int main(){
                 DrawBackground(width, height, cellsize);
                 DrawSnake(width, height, snakemap, &snake,cellsize,snakesize);
                 DrawBoosterandObstaleandFood(width,height,displaymap,cellsize,snakesize);
-                DrawRectangleCenter(x, y, snakesize,snakesize, GREEN);//snake
 
-                DrawText("test", 10, 10, 20, BLACK);
             EndMode2D();
         EndDrawing();
     }
