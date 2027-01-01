@@ -9,6 +9,7 @@
 #include<stdio.h>
 #include "map.h"
 #include "color.h"
+#include "general.h"
 void GetMapSize(int *width, int *height)
 {
     printf("Enter map width(5~25): ");
@@ -31,8 +32,7 @@ void GetMapSize(int *width, int *height)
 }
 void DrawBackground(int width,int height,int cellsize){
     //cellsize 40
-    int startX=-width*cellsize/2;
-    int startY=-height*cellsize/2;
+    Vector2 coord =ArrayDecoder(width,height,cellsize);
     
         for(int x=0;x<width;x++){
             for(int y=0;y<height;y++){
@@ -41,7 +41,7 @@ void DrawBackground(int width,int height,int cellsize){
                     color = MAP_COLOR_1;
                 else
                     color = MAP_COLOR_2 ;
-                DrawRectangle(startX+x*cellsize,startY+y*cellsize,cellsize,cellsize,color);
+                DrawRectangle(coord.x+x*cellsize,coord.y+y*cellsize,cellsize,cellsize,color);
             }
         }
 }
