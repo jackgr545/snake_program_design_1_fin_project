@@ -35,3 +35,15 @@ Vector2 ArrayDecoder(int width, int height, int cellsize) {
 
     return coord;
 }
+void SyncMap(int width, int height,int **snakemap, int **displaymap) {
+
+    for(int x = 0; x < width; x++) {
+        for(int y = 0; y < height; y++) {
+
+            if(snakemap[x][y] != 0) {
+                displaymap[x][y] = 1;
+            }
+
+        }
+    }
+}

@@ -45,3 +45,41 @@ void DrawBackground(int width,int height,int cellsize){
             }
         }
 }
+void GenerateBooster(int width,int height,int **displaymap){
+    //三種booster，吃到的時候再rand就好
+    int x=rand()%width;
+    int y= rand()%height;
+    while (displaymap[x][y]!=0){
+        x=rand()%width;
+        y=rand()%height;
+    }
+    displaymap[x][y]=2;
+}
+void GenerateObstale(int width,int height,int **displaymap){
+    
+    int x=rand()%width;
+    int y= rand()%height;
+    while (displaymap[x][y]!=0){
+        x=rand()%width;
+        y=rand()%height;
+    }
+    displaymap[x][y]=3;
+}
+void DrawBoosterandObstale(int width,int height,int **displaymap,int cellsize,int snakesize){
+    Vector2 coord=ArrayDecoder(width,height,cellsize);
+    for(int x = 0; x < width; x++) {
+        for(int y = 0; y < height; y++) {
+
+            int drawX = coord.x+x * cellsize+(cellsize-snakesize)/2;
+            int drawY = coord.y+y * cellsize+(cellsize-snakesize)/2;
+            if(displaymap[x][y]==2){
+                //booster
+                DrawRectangle(drawX, drawY,snakesize, snakesize,FOOD_COLOR);
+            }else if(displaymap[x][y]==3){
+                //障礙物
+                DrawRectangle(drawX, drawY,snakesize, snakesize,OBSTACLE_COLOR);
+            }
+        }
+    }
+
+}
