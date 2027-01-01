@@ -3,6 +3,7 @@
 #include "map.h"
 #include"general.h"
 #include "snake.h"
+#include "move.h"
 #include <stdlib.h>
 #include <time.h>
 int main(){
@@ -29,9 +30,24 @@ int main(){
     GenerateBooster(width,height,displaymap);
     GenerateObstale(width,height,displaymap);
     GenerateFood(width,height,displaymap);
+    float moveTimer = 0;
+    float moveInterval = 0.2;
     while (!WindowShouldClose()){  
-
         
+        float deltaTime = GetFrameTime();
+
+        moveTimer += deltaTime;
+
+        // 接收方向
+        InputDirection(&snake);
+
+        // 到達移動時間
+        if(moveTimer >= moveInterval) {
+
+            MoveSnake(&snake);
+            SyncSnakeMap(width, height, snakemap, &snake);
+            moveTimer -= moveInterval;
+        }
 
         if (IsKeyDown(KEY_RIGHT)||IsKeyDown(KEY_D))
             x += 5;

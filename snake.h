@@ -9,6 +9,7 @@ typedef struct {
 typedef struct {
     Position head;
     int direction;
+    Position segments[625];//最長25^2節
     /*
         direction
         0=朝上移動
@@ -21,4 +22,5 @@ typedef struct {
 
 void GenerateSnake(int width, int height, int** snakemap, Snake* snake);
 void DrawSnake(int width, int height, int **snakemap, Snake *snake,int cellsize,int snakesize);
+void SyncSnakeMap(int width, int height,int **snakemap, Snake *snake);
 #endif

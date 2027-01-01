@@ -29,6 +29,10 @@ void GenerateSnake(int width,int height,int** snakemap,Snake *snake ){
         snakemap[snake->head.x][snake->head.y]=1;
         snakemap[snake->head.x][snake->head.y-1]=2;
         snakemap[snake->head.x][snake->head.y-2]=3;
+        //存進segment
+        snake->segments[0]=snake->head;
+        snake->segments[1]=(Position){snake->head.x,snake->head.y-1};
+        snake->segments[2]=(Position){snake->head.x,snake->head.y-2};
     }else if(snake->direction == 1){
         //朝下
 
@@ -39,7 +43,10 @@ void GenerateSnake(int width,int height,int** snakemap,Snake *snake ){
         snakemap[snake->head.x][snake->head.y]=1;
         snakemap[snake->head.x][snake->head.y+1]=2;
         snakemap[snake->head.x][snake->head.y+2]=3;
-
+       //存進segment
+        snake->segments[0]=snake->head;
+        snake->segments[1]=(Position){snake->head.x,snake->head.y+1};
+        snake->segments[2]=(Position){snake->head.x,snake->head.y+2};
     }else if(snake->direction==2){
         //朝左
 
@@ -50,6 +57,10 @@ void GenerateSnake(int width,int height,int** snakemap,Snake *snake ){
         snakemap[snake->head.x][snake->head.y]=1;
         snakemap[snake->head.x+1][snake->head.y]=2;
         snakemap[snake->head.x+2][snake->head.y]=3;
+        //存進segment
+        snake->segments[0]=snake->head;
+        snake->segments[1]=(Position){snake->head.x+1,snake->head.y};
+        snake->segments[2]=(Position){snake->head.x+2,snake->head.y};
     }else{
         //朝右
 
@@ -60,6 +71,10 @@ void GenerateSnake(int width,int height,int** snakemap,Snake *snake ){
         snakemap[snake->head.x][snake->head.y]=1;
         snakemap[snake->head.x-1][snake->head.y]=2;
         snakemap[snake->head.x-2][snake->head.y]=3;
+        //存進segment
+        snake->segments[0]=snake->head;
+        snake->segments[1]=(Position){snake->head.x-1,snake->head.y};
+        snake->segments[2]=(Position){snake->head.x-2,snake->head.y};
     }
 }
 
@@ -84,6 +99,29 @@ void DrawSnake(int width, int height, int **snakemap, Snake *snake,int cellsize,
                 //身
                 DrawRectangle(drawX, drawY,snakesize, snakesize,SNAKE_BODY);
             }
+        }
+    }
+}
+void SyncSnakeMap(int width, int height,int **snakemap, Snake *snake) {
+    for(int x = 0; x < width; x++) {
+        for(int y = 0; y < height; y++) {
+            snakemap[x][y] = 0;
+        }
+    }
+    for(int i = 0; i < snake->length; i++) {
+
+        int x = snake->segments[i].x;
+        int y = snake->segments[i].y;
+
+        if(i == 0){
+            //頭
+            snakemap[x][y] = 1;  
+        }else if(i == snake->length - 1){
+            //尾
+            snakemap[x][y] = 2;  
+        }else{
+            //身
+            snakemap[x][y] = 3;  
         }
     }
 }
