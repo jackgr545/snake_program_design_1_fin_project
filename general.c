@@ -27,3 +27,11 @@ int** CreateZeroArray(int width,int height){
     }
     return array;
 }
+Vector2 ArrayDecoder(int width, int height, int cellsize) {
+    Vector2 coord;
+
+    coord.x = -width * cellsize / 2;
+    coord.y = -height * cellsize / 2;
+
+    return coord;
+}
