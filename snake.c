@@ -17,7 +17,7 @@ void GenerateSnake(int width,int height,int** snakemap,Snake *snake ){
         3=朝右移動
     */
     snake->direction=rand()%4;//先決定方向
-    
+    snake->nex_direction=snake->direction;
     //再放蛇頭
     if(snake->direction == 0){
         //朝上

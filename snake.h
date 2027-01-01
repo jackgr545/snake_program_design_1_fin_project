@@ -9,6 +9,7 @@ typedef struct {
 typedef struct {
     Position head;
     int direction;
+    int nex_direction;
     Position segments[625];//最長25^2節
     /*
         direction

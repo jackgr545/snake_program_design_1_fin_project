@@ -29,11 +29,11 @@ void InputDirection(Snake *Snake){
         input=1;
     }
     if(input!=-1&&OppositeDiretion(Snake->direction,input)==0){
-        Snake->direction=input;
+        Snake->nex_direction=input;
     }
 }
 void MoveSnake(Snake *snake) {
-
+    snake->direction=snake->nex_direction;
     Position nex_Head = snake->segments[0];
 
     if(snake->direction==0){
