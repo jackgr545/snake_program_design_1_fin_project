@@ -13,7 +13,7 @@ int main(){
     InitWindow(1000, 1000, "snake game");
     
     SetTargetFPS(60);
-    srand(time(NULL));//拿現在的時間seed
+    srand(time(NULL));//拿現在的時間當seed
     int x=0;
     int y=0;
     int cellsize=40;
@@ -22,9 +22,9 @@ int main(){
     int **snakemap = CreateZeroArray(width,height);
     int **displaymap = CreateZeroArray(width,height);
 
-    Snake *snake;
-    snake->length=3;
-    GenerateSnake(width,height,**snakemap,snake);
+    Snake snake;
+    snake.length = 3;
+    GenerateSnake(width, height, snakemap, &snake);
 
     
     while (!WindowShouldClose()){  
