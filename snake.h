@@ -20,5 +20,5 @@ typedef struct {
 } Snake;
 
 void GenerateSnake(int width, int height, int** snakemap, Snake* snake);
-
+void DrawSnake(int width, int height, int **snakemap, Snake *snake,int cellsize,int snakesize);
 #endif

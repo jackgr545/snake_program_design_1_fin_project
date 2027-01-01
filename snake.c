@@ -1,5 +1,8 @@
 #include "snake.h"
 #include<stdlib.h>
+#include "color.h"
+#include "raylib.h"
+#include "general.h"
 void GenerateSnake(int width,int height,int** snakemap,Snake *snake ){
     /*
         snakemap
@@ -58,6 +61,29 @@ void GenerateSnake(int width,int height,int** snakemap,Snake *snake ){
         snakemap[snake->head.x-1][snake->head.y]=2;
         snakemap[snake->head.x-2][snake->head.y]=3;
     }
+}
 
 
+void DrawSnake(int width, int height, int **snakemap, Snake *snake,int cellsize,int snakesize) {
+
+    //int cellsize = 40;
+    //int snakesize= 25;
+    Vector2 coord=ArrayDecoder(width,height,cellsize);
+    for(int x = 0; x < width; x++) {
+        for(int y = 0; y < height; y++) {
+
+            int drawX = coord.x+x * cellsize+(cellsize-snakesize)/2;
+            int drawY = coord.y+y * cellsize+(cellsize-snakesize)/2;
+            if(snakemap[x][y]==1){
+                //頭
+                DrawRectangle(drawX, drawY,snakesize, snakesize,SNAKE_HEAD);
+            }else if(snakemap[x][y]==2){
+                //尾
+                DrawRectangle(drawX, drawY,snakesize, snakesize,SNAKE_TAIL);
+            }else if(snakemap[x][y]==3){
+                //身
+                DrawRectangle(drawX, drawY,snakesize, snakesize,SNAKE_BODY);
+            }
+        }
+    }
 }

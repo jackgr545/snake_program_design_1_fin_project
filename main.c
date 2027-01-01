@@ -25,7 +25,7 @@ int main(){
     Snake snake;
     snake.length = 3;
     GenerateSnake(width, height, snakemap, &snake);
-
+    
     
     while (!WindowShouldClose()){  
 
@@ -49,6 +49,7 @@ int main(){
             BeginMode2D(camera);
                 
                 DrawBackground(width, height, cellsize);
+                DrawSnake(width, height, snakemap, &snake,cellsize,snakesize);
                 DrawRectangleCenter(x, y, snakesize,snakesize, GREEN);//snake
 
                 DrawText("test", 10, 10, 20, BLACK);
