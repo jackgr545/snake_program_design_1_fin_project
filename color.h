@@ -12,5 +12,5 @@
 #define SNAKE_TAIL  SNAKE_BODY
 #define FOOD_COLOR ((Color){231, 111, 81, 255})     // #E76F51
 #define OBSTACLE_COLOR ((Color){38, 70, 83, 255})   // #264653
-
+#define BOOSTER_COLOR ((Color){ 167, 139, 250, 255 })
 #endif

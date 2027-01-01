@@ -28,6 +28,7 @@ int main(){
     SyncMap(width,height,snakemap,displaymap);
     GenerateBooster(width,height,displaymap);
     GenerateObstale(width,height,displaymap);
+    GenerateFood(width,height,displaymap);
     while (!WindowShouldClose()){  
 
         
@@ -51,7 +52,7 @@ int main(){
                 
                 DrawBackground(width, height, cellsize);
                 DrawSnake(width, height, snakemap, &snake,cellsize,snakesize);
-                DrawBoosterandObstale(width,height,displaymap,cellsize,snakesize);
+                DrawBoosterandObstaleandFood(width,height,displaymap,cellsize,snakesize);
                 DrawRectangleCenter(x, y, snakesize,snakesize, GREEN);//snake
 
                 DrawText("test", 10, 10, 20, BLACK);

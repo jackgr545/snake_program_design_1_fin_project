@@ -4,12 +4,14 @@
     1=蛇
     2=食物
     3=障礙物
+    4=booster
 */
 #include <raylib.h>
 #include<stdio.h>
 #include "map.h"
 #include "color.h"
 #include "general.h"
+#include <stdlib.h>
 void GetMapSize(int *width, int *height)
 {
     printf("Enter map width(5~25): ");
@@ -53,7 +55,7 @@ void GenerateBooster(int width,int height,int **displaymap){
         x=rand()%width;
         y=rand()%height;
     }
-    displaymap[x][y]=2;
+    displaymap[x][y]=4;
 }
 void GenerateObstale(int width,int height,int **displaymap){
     
@@ -65,7 +67,16 @@ void GenerateObstale(int width,int height,int **displaymap){
     }
     displaymap[x][y]=3;
 }
-void DrawBoosterandObstale(int width,int height,int **displaymap,int cellsize,int snakesize){
+void GenerateFood(int width,int height,int **displaymap){
+    int x=rand()%width;
+    int y= rand()%height;
+    while (displaymap[x][y]!=0){
+        x=rand()%width;
+        y=rand()%height;
+    }
+    displaymap[x][y]=2;
+}
+void DrawBoosterandObstaleandFood(int width,int height,int **displaymap,int cellsize,int snakesize){
     Vector2 coord=ArrayDecoder(width,height,cellsize);
     for(int x = 0; x < width; x++) {
         for(int y = 0; y < height; y++) {
@@ -73,11 +84,14 @@ void DrawBoosterandObstale(int width,int height,int **displaymap,int cellsize,in
             int drawX = coord.x+x * cellsize+(cellsize-snakesize)/2;
             int drawY = coord.y+y * cellsize+(cellsize-snakesize)/2;
             if(displaymap[x][y]==2){
-                //booster
+                //食物
                 DrawRectangle(drawX, drawY,snakesize, snakesize,FOOD_COLOR);
             }else if(displaymap[x][y]==3){
                 //障礙物
                 DrawRectangle(drawX, drawY,snakesize, snakesize,OBSTACLE_COLOR);
+            }else if(displaymap[x][y]==4){
+                //booster
+                DrawRectangle(drawX, drawY,snakesize, snakesize,BOOSTER_COLOR);
             }
         }
     }

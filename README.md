@@ -13,13 +13,12 @@ A short one-line tagline for your game. <e.g., "A neon night-market Snake with t
 
 ## Team
 
-(1–3 members. List each member's student ID and the parts they worked on.)
+I am an introvert student, so I did everything by myself (with  ai's assistance).
 
 | Student ID | Contribution (parts worked on) |
-| --- | --- |
-| <B11901001> | <e.g., Map system; collision detection> |
-| <B11901002> | <e.g., Booster system; README> |
-| <B11901003> | <e.g., Extra Part (level system, sound effects); itch.io upload> |
+| :--- | :--- |
+| F74151584 | Everything |
+
 
 ## Links
 
@@ -77,7 +76,12 @@ A short one-line tagline for your game. <e.g., "A neon night-market Snake with t
 ## Use of Generative AI  (required)
 
 i use ai to learn raylib and to generate some sample code(commit2 main.c)
-
+生成配色(commit6 color.h)
+修正bug
 ## Notes
 
 <Anything else you want the TAs to know.>
+
+## Problems Encountered
+
+raylib 的原點特別機掰不能改，固定在左上角，我只能把攝像機平移到500,500，然後假裝500,500是raylib 實際的原點，，這樣才能讓原點在中間，這個問題我花了很多時間才解決
