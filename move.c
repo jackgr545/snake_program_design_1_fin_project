@@ -32,19 +32,24 @@ void InputDirection(Snake *Snake){
         Snake->nex_direction=input;
     }
 }
-void MoveSnake(Snake *snake) {
-    snake->direction=snake->nex_direction;
-    Position nex_Head = snake->segments[0];
+Position GetNextHead(Snake *snake) {
+    Position next = snake->head;
 
-    if(snake->direction==0){
-        nex_Head.y--;
-    }else if(snake->direction==1){
-        nex_Head.y++;
-    }else if(snake->direction==2){
-        nex_Head.x--;
-    }else{
-        nex_Head.x++;
-    }
+    if(snake->nex_direction == 0)
+        next.y--;
+    else if(snake->nex_direction == 1)
+        next.y++;
+    else if(snake->nex_direction == 2)
+        next.x--;
+    else
+        next.x++;
+
+    return next;
+}
+void MoveSnake(Snake *snake) {
+     snake->direction = snake->nex_direction;
+
+    Position nex_Head = GetNextHead(snake);
 
     //蛇身往後走原本的身體變尾八，頭汴身體
     for(int i = snake->length-1; i > 0; i--) {

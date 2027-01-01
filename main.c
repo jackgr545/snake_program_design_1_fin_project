@@ -43,9 +43,33 @@ int main(){
 
         // 到達移動時間
         if(moveTimer >= moveInterval) {
+            if(HitWall(width,height,&snake)){
+                break;
+                 // Game Over
+            }
+            else {
+                int food = HitFood(displaymap,&snake);
+                int booster = HitBooster(displaymap,&snake);
+                if(HitSelf(&snake,snakemap,food)){
+                    break;
+                    // Game Over
+                }
+                else if(HitObstale(displaymap,&snake)){
+                    break;
+                    // Game Over
+                }
+                else {
+                    MoveSnake(&snake);
 
-            MoveSnake(&snake);
-            SyncSnakeMap(width, height, snakemap, &snake);
+                    if(food){
+                        //food 效果，還沒寫
+                    }else if(booster){
+                        //booster效果還沒寫
+                    }
+
+                    SyncSnakeMap(width,height,snakemap,&snake);
+                }
+            }
             moveTimer -= moveInterval;
         }
 
