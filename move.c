@@ -46,11 +46,14 @@ Position GetNextHead(Snake *snake) {
 
     return next;
 }
-void MoveSnake(Snake *snake) {
-     snake->direction = snake->nex_direction;
+void MoveSnake(Snake *snake,int food) {
+    snake->direction = snake->nex_direction;
 
     Position nex_Head = GetNextHead(snake);
-
+    //吃食物，便常
+    if (food){
+        snake->length++;
+    }
     //蛇身往後走原本的身體變尾八，頭汴身體
     for(int i = snake->length-1; i > 0; i--) {
         snake->segments[i] = snake->segments[i-1];

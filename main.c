@@ -4,6 +4,7 @@
 #include"general.h"
 #include "snake.h"
 #include "move.h"
+#include "effect.h"
 #include <stdlib.h>
 #include <time.h>
 int main(){
@@ -59,15 +60,17 @@ int main(){
                     // Game Over
                 }
                 else {
-                    MoveSnake(&snake);
+                    MoveSnake(&snake,food);
 
                     if(food){
-                        //food 效果，還沒寫
+                        GenerateFood(width,height,displaymap);
+                        RemoveFOOD(&snake,displaymap);
                     }else if(booster){
                         //booster效果還沒寫
                     }
 
                     SyncSnakeMap(width,height,snakemap,&snake);
+                    SyncMap(width,height,snakemap,displaymap);
                 }
             }
             moveTimer -= moveInterval;

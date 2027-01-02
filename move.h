@@ -5,5 +5,5 @@
 int OppositeDiretion(int cur,int nex);
 void InputDirection(Snake *Snake);
 Position GetNextHead(Snake *snake);
-void MoveSnake(Snake *snake);
+void MoveSnake(Snake *snake,int food);
 #endif
