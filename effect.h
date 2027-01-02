@@ -4,4 +4,5 @@
 void RemoveFood(Snake *snake,int **map);
 void SpeedBooster(float *moveInterval,float *timeleft);
 void RemoveBooster (Snake *snake,int **map);
+void ReduceBooster(Snake *snake);
 #endif

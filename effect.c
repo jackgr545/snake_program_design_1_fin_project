@@ -11,3 +11,8 @@ void SpeedBooster(float *moveInterval,float *timeleft){
     *timeleft=5.0;
     *moveInterval=0.1;
 }
+void ReduceBooster(Snake *snake){
+    if(snake->length>3){
+       snake->length--;
+    }
+}

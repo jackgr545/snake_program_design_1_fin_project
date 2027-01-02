@@ -75,12 +75,12 @@ int main(){
                     }
                     if(booster){
                         RemoveBooster(&snake,map);
-                        
+                       
                         int type=rand()%3;//0=speed,1=reduce,2=extra life
                         if(type==0){
                             SpeedBooster(&moveInterval,&timeleft); 
                         }else if (type==1){
-
+                            ReduceBooster(&snake);
                         }else{
 
                         }
