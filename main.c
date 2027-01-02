@@ -5,6 +5,7 @@
 #include "snake.h"
 #include "move.h"
 #include "effect.h"
+#include "collision.h"
 #include <stdlib.h>
 #include <time.h>
 int main(){
@@ -21,16 +22,14 @@ int main(){
     int cellsize=40;
     int snakesize=25;
     
-    int **snakemap = CreateZeroArray(width,height);
-    int **displaymap = CreateZeroArray(width,height);
+    int **map = CreateZeroArray(width,height);
 
     Snake snake;
     snake.length = 3;
-    GenerateSnake(width, height, snakemap, &snake);
-    SyncMap(width,height,snakemap,displaymap);
-    GenerateBooster(width,height,displaymap);
-    GenerateObstale(width,height,displaymap);
-    GenerateFood(width,height,displaymap);
+    GenerateSnake(width, height, map, &snake);
+    GenerateBooster(width,height,map);
+    GenerateObstale(width,height,map);
+    GenerateFood(width,height,map);
     float moveTimer = 0;
     float moveInterval = 0.2;
     while (!WindowShouldClose()){  
@@ -49,13 +48,13 @@ int main(){
                  // Game Over
             }
             else {
-                int food = HitFood(displaymap,&snake);
-                int booster = HitBooster(displaymap,&snake);
-                if(HitSelf(&snake,snakemap,food)){
+                int food = HitFood(map,&snake);
+                int booster = HitBooster(map,&snake);
+                if(HitSelf(&snake,map,food)){
                     break;
                     // Game Over
                 }
-                else if(HitObstale(displaymap,&snake)){
+                else if(HitObstale(map,&snake)){
                     break;
                     // Game Over
                 }
@@ -63,14 +62,14 @@ int main(){
                     MoveSnake(&snake,food);
 
                     if(food){
-                        GenerateFood(width,height,displaymap);
-                        RemoveFOOD(&snake,displaymap);
-                    }else if(booster){
-                        //booster效果還沒寫
+                        RemoveFOOD(&snake,map);
                     }
 
-                    SyncSnakeMap(width,height,snakemap,&snake);
-                    SyncMap(width,height,snakemap,displaymap);
+                    SyncSnakeMap(width,height,map,&snake);
+
+                    if(food){
+                        GenerateFood(width,height,map);
+                    }
                 }
             }
             moveTimer -= moveInterval;
@@ -83,8 +82,8 @@ int main(){
             BeginMode2D(camera);
                 
                 DrawBackground(width, height, cellsize);
-                DrawSnake(width, height, snakemap, &snake,cellsize,snakesize);
-                DrawBoosterandObstaleandFood(width,height,displaymap,cellsize,snakesize);
+                DrawSnake(width, height, map, &snake,cellsize,snakesize);
+                DrawBoosterandObstaleandFood(width,height,map,cellsize,snakesize);
 
             EndMode2D();
         EndDrawing();

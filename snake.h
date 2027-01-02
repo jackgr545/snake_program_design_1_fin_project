@@ -21,7 +21,7 @@ typedef struct {
     int length;//初始是3
 } Snake;
 
-void GenerateSnake(int width, int height, int** snakemap, Snake* snake);
-void DrawSnake(int width, int height, int **snakemap, Snake *snake,int cellsize,int snakesize);
-void SyncSnakeMap(int width, int height,int **snakemap, Snake *snake);
+void GenerateSnake(int width, int height, int** map, Snake* snake);
+void DrawSnake(int width, int height, int **map, Snake *snake,int cellsize,int snakesize);
+void SyncSnakeMap(int width, int height,int **map, Snake *snake);
 #endif

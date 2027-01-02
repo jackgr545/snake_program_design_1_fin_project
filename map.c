@@ -1,10 +1,12 @@
 /*
-    displaymap
+    map
     0=空地
-    1=蛇
-    2=食物
-    3=障礙物
-    4=booster
+    1=蛇頭
+    2=蛇尾
+    3=蛇身
+    4=食物
+    5=障礙物
+    6=booster
 */
 #include <raylib.h>
 #include<stdio.h>
@@ -47,49 +49,49 @@ void DrawBackground(int width,int height,int cellsize){
             }
         }
 }
-void GenerateBooster(int width,int height,int **displaymap){
+void GenerateBooster(int width,int height,int **map){
     //三種booster，吃到的時候再rand就好
     int x=rand()%width;
     int y= rand()%height;
-    while (displaymap[x][y]!=0){
+    while (map[x][y]!=0){
         x=rand()%width;
         y=rand()%height;
     }
-    displaymap[x][y]=4;
+    map[x][y]=6;
 }
-void GenerateObstale(int width,int height,int **displaymap){
+void GenerateObstale(int width,int height,int **map){
     
     int x=rand()%width;
     int y= rand()%height;
-    while (displaymap[x][y]!=0){
+    while (map[x][y]!=0){
         x=rand()%width;
         y=rand()%height;
     }
-    displaymap[x][y]=3;
+    map[x][y]=5;
 }
-void GenerateFood(int width,int height,int **displaymap){
+void GenerateFood(int width,int height,int **map){
     int x=rand()%width;
     int y= rand()%height;
-    while (displaymap[x][y]!=0){
+    while (map[x][y]!=0){
         x=rand()%width;
         y=rand()%height;
     }
-    displaymap[x][y]=2;
+    map[x][y]=4;
 }
-void DrawBoosterandObstaleandFood(int width,int height,int **displaymap,int cellsize,int snakesize){
+void DrawBoosterandObstaleandFood(int width,int height,int **map,int cellsize,int snakesize){
     Vector2 coord=ArrayDecoder(width,height,cellsize);
     for(int x = 0; x < width; x++) {
         for(int y = 0; y < height; y++) {
 
             int drawX = coord.x+x * cellsize+(cellsize-snakesize)/2;
             int drawY = coord.y+y * cellsize+(cellsize-snakesize)/2;
-            if(displaymap[x][y]==2){
+            if(map[x][y]==4){
                 //食物
                 DrawRectangle(drawX, drawY,snakesize, snakesize,FOOD_COLOR);
-            }else if(displaymap[x][y]==3){
+            }else if(map[x][y]==5){
                 //障礙物
                 DrawRectangle(drawX, drawY,snakesize, snakesize,OBSTACLE_COLOR);
-            }else if(displaymap[x][y]==4){
+            }else if(map[x][y]==6){
                 //booster
                 DrawRectangle(drawX, drawY,snakesize, snakesize,BOOSTER_COLOR);
             }
