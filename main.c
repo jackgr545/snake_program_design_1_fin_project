@@ -10,6 +10,7 @@
 #include <time.h>
 int main(){
     int gamestate=1;//0=stop,1=run
+    int score=0;//score >=5 win
     int life=1;
     int width, height;
     Camera2D camera=PutCameraCenter();
@@ -49,7 +50,7 @@ int main(){
 
         // 接收方向
         InputDirection(&snake);
-
+        
         // 到達移動時間
         if(moveTimer >= moveInterval) {
             if(HitWall(width,height,&snake)){
@@ -82,7 +83,7 @@ int main(){
                         }else if (type==1){
                             ReduceBooster(&snake);
                         }else{
-
+                            LifeBooster(&life);
                         }
                     }
 

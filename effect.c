@@ -16,3 +16,6 @@ void ReduceBooster(Snake *snake){
        snake->length--;
     }
 }
+void LifeBooster(int *life){
+    *life++;
+}
