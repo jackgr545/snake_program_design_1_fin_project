@@ -32,15 +32,14 @@ int HitBooster(int **map,Snake *snake){
 }
 int HitSelf(Snake *snake,int **map,int food){
     Position next=GetNextHead(snake);
-    if(map[next.x][next.y]==0){
-       
-        return 0;
+    if(map[next.x][next.y]==3){
+        return 1;
     }
-    if(map[next.x][next.y]==2&&food==0){
+    if(map[next.x][next.y]==2&&food==1){
         //尾八會走調，如果沒吃到食物
-        return 0;
+        return 1;
     }
-    return 1;
+    return 0;
 }
 int HitObstale(int **map,Snake *snake){
     Position next=GetNextHead(snake);
