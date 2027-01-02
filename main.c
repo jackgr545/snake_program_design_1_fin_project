@@ -9,6 +9,8 @@
 #include <stdlib.h>
 #include <time.h>
 int main(){
+    int gamestate=1;//0=stop,1=run
+    int life=1;
     int width, height;
     Camera2D camera=PutCameraCenter();
     GetMapSize(&width, &height);    
@@ -17,8 +19,6 @@ int main(){
     
     SetTargetFPS(60);
     srand(time(NULL));//拿現在的時間當seed
-    int x=0;
-    int y=0;
     int cellsize=40;
     int snakesize=25;
     
@@ -32,10 +32,19 @@ int main(){
     GenerateFood(width,height,map);
     float moveTimer = 0;
     float moveInterval = 0.2;
+    float timeleft=0.0;
     while (!WindowShouldClose()){  
         
-        float deltaTime = GetFrameTime();
-
+    float deltaTime = GetFrameTime();
+    if(gamestate==1){
+        if(timeleft > 0){
+            timeleft -= GetFrameTime();
+            if(timeleft <= 0){
+                timeleft=0;
+                moveInterval = 0.2;
+            }
+        }
+                        
         moveTimer += deltaTime;
 
         // 接收方向
@@ -44,25 +53,37 @@ int main(){
         // 到達移動時間
         if(moveTimer >= moveInterval) {
             if(HitWall(width,height,&snake)){
-                break;
+                gamestate=0;
                  // Game Over
             }
             else {
                 int food = HitFood(map,&snake);
                 int booster = HitBooster(map,&snake);
                 if(HitSelf(&snake,map,food)){
-                    break;
+                    gamestate=0;
                     // Game Over
                 }
                 else if(HitObstale(map,&snake)){
-                    break;
+                    gamestate=0;
                     // Game Over
                 }
                 else {
                     MoveSnake(&snake,food);
 
                     if(food){
-                        RemoveFOOD(&snake,map);
+                        RemoveFood(&snake,map);
+                    }
+                    if(booster){
+                        RemoveBooster(&snake,map);
+                        
+                        int type=rand()%3;//0=speed,1=reduce,2=extra life
+                        if(type==0){
+                            SpeedBooster(&moveInterval,&timeleft); 
+                        }else if (type==1){
+
+                        }else{
+
+                        }
                     }
 
                     SyncSnakeMap(width,height,map,&snake);
@@ -70,11 +91,14 @@ int main(){
                     if(food){
                         GenerateFood(width,height,map);
                     }
+                    if(booster){
+                        GenerateBooster(width,height,map);
+                    }
                 }
             }
             moveTimer -= moveInterval;
         }
-
+    }
 
         BeginDrawing();
             ClearBackground(RAYWHITE);
@@ -86,11 +110,41 @@ int main(){
                 DrawBoosterandObstaleandFood(width,height,map,cellsize,snakesize);
 
             EndMode2D();
+            if (gamestate==0) {
+                //ai {
+                DrawRectangle(0, 0, 1000, 1000, (Color){0, 0, 0, 150});
+
+                const char *message = "GAME OVER";
+                int textWidth = MeasureText(message, 60);
+
+                DrawText(
+                    message,
+                    (1000 - textWidth) / 2,
+                    420,
+                    60,
+                    RED
+                );
+
+                const char *hint = "Press ESC to exit";
+                int hintWidth = MeasureText(hint, 25);
+
+                DrawText(
+                    hint,
+                    (1000 - hintWidth) / 2,
+                    500,
+                    25,
+                    RAYWHITE
+                );
+            }
+                //}
         EndDrawing();
     }
     
     
     CloseWindow();
-
+    for(int i = 0; i < width; i++){
+        free(map[i]);
+    }
+    free(map);
     return 0;
 }
